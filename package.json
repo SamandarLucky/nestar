@@ -10,7 +10,7 @@
   		"start": "nest start nestar",
   		"start:dev": "nest start nestar --watch --webpack=false",
  		"start:dev:batch": "nest start nestar-batch --watch --webpack=false",
-  		"start:prod": "node dist/apps/nestar-api/main.js",
+  		"start:prod": "NODE_ENV=production node dist/apps/nestar-api/main.js",
   		"start:prod:batch": "node dist/apps/nestar-batch/main.js",
 		"lint": "eslint \"{src,apps,libs,test}/**/*.ts\" --fix",
 		"test": "jest",
