@@ -37,7 +37,7 @@ const MemberSchema = new Schema({
      },
      memberImage: {
         type: String,
-        def: "",
+        default: "",
      },
      memberAddress: {
         type: String,

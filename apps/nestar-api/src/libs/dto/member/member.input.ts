@@ -26,7 +26,7 @@ export class MemberInput {
 
     @IsOptional()
     @Field(() => MemberAuthType, {nullable: true})
-    name: MemberAuthType;
+    memberAuthType: MemberAuthType;
 }
 
 
