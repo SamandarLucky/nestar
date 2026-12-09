@@ -1,11 +1,12 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { ValidationPipe } from '@nestjs/common';
+import { LoggingInterceptor } from './libs/interceptors/Logging.interceptor';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule)
-  await app.listen(process.env.PORT_API ?? 3000);
+  app.useGlobalInterceptors(new LoggingInterceptor());
   app.useGlobalPipes(new ValidationPipe());
-   console.log(`Application running on http://localhost:${process.env.PORT_API ?? 3000}`)
+  await app.listen(process.env.PORT_API ?? 3000);
 }
 bootstrap();
