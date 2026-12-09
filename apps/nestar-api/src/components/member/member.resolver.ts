@@ -9,28 +9,17 @@ import { Member } from '../../libs/dto/member/member';
 export class MemberResolver {
     constructor( private readonly memberService: MemberService) {}
 
-    // Qiery va mutation mantiqlari hosil qlamiz
+    // Query va mutation mantiqlari hosil qlamiz
     @Mutation(() => Member)
-    public async signup(@Args('input') input: MemberInput): Promise<Member> {
-        try{
-        console.log("Mutation: signup");
-        console.log("input", input);
+    public async signup(@Args('input') input: MemberInput): Promise<Member> {    
+        console.log("Mutation: signup");  
         return this.memberService.signup(input);
-        } catch(err) {
-            console.log("Error, signup:", err);
-            throw new InternalServerErrorException(err);
-        }
     }
 
     @Mutation(() => Member)
-     public async login(@Args('input') input: Logininput): Promise<Member> {
-        try{
-         console.log("Mutation: login");
+    public async login(@Args('input') input: Logininput): Promise<Member> {
+        console.log("Mutation: login");
         return this.memberService.login(input);
-        } catch(err) {
-            console.log("Error, login:", err);
-            throw new InternalServerErrorException(err);
-        }
     }
 
     @Mutation(() => String)

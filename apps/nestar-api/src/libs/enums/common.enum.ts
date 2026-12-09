@@ -7,6 +7,7 @@ export enum Message {
     UPLOAD_FAILED = "Upload failed!",
     BAD_REQUEST = "Bad Request!",
 
+    USED_MEMBER_NICK_OR_PHONE="Already used phone or nick!",
     NO_MEMBER_NICK = "No member with that member nickname!",
     BLOCKED_USER = "You have been blocked! contact restaurant",
     USED_NICK_PHONE = "You are inserting already used nick or phone!",
