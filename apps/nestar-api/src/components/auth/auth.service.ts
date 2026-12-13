@@ -17,7 +17,6 @@ export class AuthService {
         return await bcrypt.compare(password, hashedPassword);
     }
 
-
     public async createToken(member: Member): Promise<string> {
     const payload: T = {}; //@ts-ignore
     Object.keys(member['_doc'] ? member['_doc'] : member).map((ele) => { //@ts-ignore
@@ -31,7 +30,7 @@ export class AuthService {
 
     public async verifyToken(token: string): Promise<Member> {
         const member = await this.jwtService.verifyAsync(token);
-        member._id = shapeIntoMongoObjectId(member._id);
+        member._id = shapeIntoMongoObjectId(member._id); 
         return member;
     }
 }

@@ -19,13 +19,13 @@ export class MemberResolver {
     @Mutation(() => Member)
     public async signup(@Args('input') input: MemberInput): Promise<Member> {    
         console.log("Mutation: signup");  
-        return this.memberService.signup(input);
+        return await this.memberService.signup(input);
     }
 
     @Mutation(() => Member)
     public async login(@Args('input') input: Logininput): Promise<Member> {
         console.log("Mutation: login");
-        return this.memberService.login(input);
+        return await this.memberService.login(input);
     }
 
     // Authenticated users only (ADMIN,USER,AGENT)
@@ -34,7 +34,7 @@ export class MemberResolver {
     public async updateMember(@AuthMember("_id") memberId: ObjectId): Promise<string> {
         console.log("Mutation: updateMember");
         console.log("memberId", memberId);
-        return this.memberService.updateMember();
+        return await this.memberService.updateMember();
     }
 
 
@@ -55,7 +55,7 @@ export class MemberResolver {
     @Query(() => String)
     public async getMember(): Promise<string> {
         console.log("Query: getMember");
-        return this.memberService.getMember();
+        return await this.memberService.getMember();
     }
 
     /* ADMIN */
@@ -65,15 +65,16 @@ export class MemberResolver {
     @UseGuards(RolesGuard)
     @Mutation (() => String) 
     public async getAllMembersByAdmin(): Promise<string> {
-        return this.memberService.getAllMembersByAdmin();
+        return await this.memberService.getAllMembersByAdmin();
     }
 
     
     // Authorization: ADMIN
-     @Mutation(() => String)
+    @Roles(MemberType.ADMIN)
+    @Mutation(() => String)
     public async updateMemberByAdmin(): Promise<string> {
         console.log("Mutation: updateMemberByAdmin");
-        return this.memberService.updateMemberByAdmin();
+        return await this.memberService.updateMemberByAdmin();
     }
 }
 

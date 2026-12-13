@@ -34,12 +34,14 @@ export class AuthGuard implements CanActivate {
             }
 
             console.log('memberNick[auth] =>', authMember.memberNick);
-            request.body.authMember = authMember;
+            request.body.authMember = authMember; // keyingi resolver larda ishlatish uchun boyitamiz
 
             return true;
+        } else {
+            return false;
         }
 
         // HTTP, RPC, etc. are ignored
-        return true;
+       
     }
 }

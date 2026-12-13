@@ -31,8 +31,9 @@ export class RolesGuard implements CanActivate {
 			console.log('memberNick[roles] =>', authMember.memberNick);
 			request.body.authMember = authMember;
 			return true;
-		}
-		return true;
+		} else { 
+			return false;
+        }
 		// description => http, rpc, gprs and etc are ignored
 	}
 }
