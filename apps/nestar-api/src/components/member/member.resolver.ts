@@ -6,6 +6,9 @@ import { Member } from '../../libs/dto/member/member';
 import { AuthGuard } from '../auth/guards/auth.guard';
 import { AuthMember } from '../auth/decorators/authMember.decorator';
 import {ObjectId} from "bson"
+import { MemberType } from '../../libs/enums/member.enum';
+import { Roles } from '../auth/decorators/roles.decorator';
+import { RolesGuard } from '../auth/guards/roles.guard';
 
 
 @Resolver()
@@ -38,9 +41,15 @@ export class MemberResolver {
     @UseGuards(AuthGuard)
     @Query(() => String)
     public async checkAuth(@AuthMember("memberNick") memberNick: string): Promise<string> {
-        console.log("Mutation: updateMember");
-        console.log("memberNick", memberNick);
+        console.log("Query: checkAuth");
         return `Hi ${memberNick}`;
+    }
+
+    @UseGuards(AuthGuard)
+    @Query(() => String)
+    public async checkAuthRoles(@AuthMember() AuthMember: Member): Promise<string> {
+        console.log("Query: checkAuthRoles");
+        return `Hi ${AuthMember.memberNick}, you are ${AuthMember.memberType}`;
     }
 
     @Query(() => String)
@@ -52,11 +61,14 @@ export class MemberResolver {
     /* ADMIN */
 
     // Authorization: ADMIN
+    @Roles(MemberType.ADMIN)
+    @UseGuards(RolesGuard)
     @Mutation (() => String) 
     public async getAllMembersByAdmin(): Promise<string> {
         return this.memberService.getAllMembersByAdmin();
     }
 
+    
     // Authorization: ADMIN
      @Mutation(() => String)
     public async updateMemberByAdmin(): Promise<string> {

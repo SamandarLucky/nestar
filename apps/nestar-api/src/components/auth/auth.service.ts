@@ -17,15 +17,17 @@ export class AuthService {
         return await bcrypt.compare(password, hashedPassword);
     }
 
+
     public async createToken(member: Member): Promise<string> {
-        const payload: T = {}; //@ts-ignore
-        Object.keys(member['_doc'] ? member['_doc'] : member).map((ele) => { //@ts-ignore
-            payload[`${ele}`] = member[`${ele}`]; 
-        });
-        delete payload.memberPassword;
-        return await this.jwtService.signAsync(payload);
-        console.log("accessToken", payload);
-    }
+    const payload: T = {}; //@ts-ignore
+    Object.keys(member['_doc'] ? member['_doc'] : member).map((ele) => { //@ts-ignore
+        payload[`${ele}`] = member[`${ele}`];
+    });
+    delete payload.memberPassword;
+    const accessToken = await this.jwtService.signAsync(payload);
+    console.log('accessToken =>', accessToken);
+    return accessToken;
+}
 
     public async verifyToken(token: string): Promise<Member> {
         const member = await this.jwtService.verifyAsync(token);
