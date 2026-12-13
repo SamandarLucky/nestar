@@ -21,8 +21,8 @@ export class MemberResolver {
         console.log("Mutation: login");
         return this.memberService.login(input);
     }
-    
-    // Authenticated users only
+
+    // Authenticated users only (ADMIN,USER,AGENT)
     @Mutation(() => String)
     public async updateMember(): Promise<string> {
         console.log("Mutation: updateMember");
@@ -44,7 +44,6 @@ export class MemberResolver {
     }
 
     // Authorization: ADMIN
-
      @Mutation(() => String)
     public async updateMemberByAdmin(): Promise<string> {
         console.log("Mutation: updateMemberByAdmin");

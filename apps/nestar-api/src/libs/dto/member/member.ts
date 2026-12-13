@@ -83,3 +83,6 @@ export class Member {
     accessToken?: string;
 
 }
+
+
+//  116 dars 30 minut qoldi need to complete
