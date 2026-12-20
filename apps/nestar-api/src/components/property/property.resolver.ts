@@ -1,7 +1,7 @@
 import { Args, Mutation, Resolver, Query } from '@nestjs/graphql';
 import { PropertyService } from './property.service';
 import { Properties, Property } from '../../libs/dto/property/property';
-import { AgentPropertiesInquiry, PropertiesInquiry, PropertyInput } from '../../libs/dto/property/property.input';
+import { AgentPropertiesInquiry, AllPropertiesInquiry, PropertiesInquiry, PropertyInput } from '../../libs/dto/property/property.input';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { UseGuards } from '@nestjs/common';
 import { MemberType } from '../../libs/enums/member.enum';
@@ -64,5 +64,30 @@ export class PropertyResolver {
         @AuthMember("_id") memberId: mongoose.ObjectId ): Promise<Properties> {
         console.log("Query: getAgentProperties!");
         return await this.propertyService.getAgentProperties(memberId, input);
+    }
+
+    /* ADMIN GRAPHQL API */
+
+    @Roles(MemberType.ADMIN)
+    @UseGuards(RolesGuard)
+    @Query(() => Properties)
+    public async getAllPropertiesByAdmin(
+    @Args('input') input: AllPropertiesInquiry,
+    @AuthMember('_id') memberId: mongoose.ObjectId,
+): Promise<Properties> {
+    console.log('Query: getAllPropertiesByAdmin');
+
+    return await this.propertyService.getAllPropertiesByAdmin(input);
+}
+
+    @Roles(MemberType.ADMIN)
+    @UseGuards(RolesGuard)
+    @Mutation(() => Property)
+    public async updatePropertyByAdmin(
+    @Args('input') input: PropertyUpdate): Promise<Property> {
+    console.log('Mutation: updatePropertyByAdmin');
+    input._id = shapeIntoMongoObjectId(input._id);
+
+    return await this.propertyService.updatePropertyByAdmin(input);
     }
 }
