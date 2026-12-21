@@ -14,7 +14,8 @@ import { MemberModule } from '../member/member.module';
     AuthModule,
     ViewModule,
     MemberModule],
-  providers: [PropertyResolver, PropertyService]
+  providers: [PropertyResolver, PropertyService],
+  exports: [PropertyService]
   
 })
 export class PropertyModule {}

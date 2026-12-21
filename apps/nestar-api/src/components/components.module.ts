@@ -10,8 +10,8 @@ import { BoardArticleModule } from './board-article/board-article.module';
 
 @Module({
   imports: [
-    MemberModule, 
-    AuthModule, 
+    MemberModule, // MVC
+    AuthModule, // Yordamchi Module
     PropertyModule, 
     BoardArticleModule, 
     LikeModule, 

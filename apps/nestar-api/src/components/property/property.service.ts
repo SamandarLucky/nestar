@@ -67,7 +67,7 @@ export class PropertyService {
 }
     //@ts-ignore
     targetProperty.memberData = await this.memberService.getMember(null, targetProperty.memberId);
-    return targetProperty;
+    return targetProperty; // Member view Oshirip qoyadi shuning uchun null
 }
 
     public async propertyStatsEditor(input: StatisticModifier): Promise<Property> {
@@ -89,8 +89,8 @@ export class PropertyService {
         propertyStatus: PropertyStatus.ACTIVE,
     };
 
-    if (propertyStatus === PropertyStatus.SOLD) soldAt = moment().toDate();
-    else if (propertyStatus === PropertyStatus.DELETE) deletedAt = moment().toDate();
+    if (propertyStatus === PropertyStatus.SOLD) input.soldAt = moment().toDate();
+    else if (propertyStatus === PropertyStatus.DELETE) input.deletedAt = moment().toDate();
 
     const result = await this.propertyModel
         .findOneAndUpdate(
@@ -146,6 +146,7 @@ export class PropertyService {
 
     return result[0];
 }
+
     private shapeMatchQuery(match: T, input: PropertiesInquiry): void {
     const {
         memberId,

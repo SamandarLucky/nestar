@@ -7,7 +7,7 @@ import * as express from "express";
 
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule)
+  const app = await NestFactory.create(AppModule) // NEST + EXPRESS
   app.useGlobalInterceptors(new LoggingInterceptor());
   app.useGlobalPipes(new ValidationPipe());
   app.enableCors({origin: true, credentials: true});
