@@ -16,7 +16,8 @@ import { ViewGroup } from '../../libs/enums/view.enum';
 // Database bilan bog'liq ishlar schema bilan bo'ladi
 @Injectable()
 export class MemberService {
-    constructor(@InjectModel("Member") private readonly memberModel: Model<Member>,
+    constructor(@InjectModel("Member") 
+        private readonly memberModel: Model<Member>,
         private authService: AuthService,
         private viewService: ViewService) {}
     
@@ -150,7 +151,7 @@ export class MemberService {
     public async memberStatusEditor(input: StatisticModifier): Promise<Member | null> {
         console.log("executed!")
         const {_id, targetKey, modifier} = input;
-        return await this.memberModel.findOneAndUpdate(_id, 
+        return await this.memberModel.findByIdAndUpdate(_id, 
             {$inc: {[targetKey]: modifier}}, 
             {new: true}).exec()
     }

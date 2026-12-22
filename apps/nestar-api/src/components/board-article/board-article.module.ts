@@ -17,6 +17,6 @@ imports:[
     ViewModule,
    ],
   providers: [BoardArticleResolver, BoardArticleService],
-  exports: [BoardArticleService]
+  exports: [BoardArticleService, MongooseModule]
 })
 export class BoardArticleModule {}
