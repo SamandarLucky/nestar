@@ -15,6 +15,7 @@ import { WithoutGuard } from '../auth/guards/without.guard'; //@ts-ignore
 import { GraphQLUpload, FileUpload } from 'graphql-upload'; 
 import { createWriteStream } from 'fs';
 import { Message } from '../../libs/enums/common.enum';
+import { useContainer } from 'class-validator';
 
 @Resolver()
 export class MemberResolver {
@@ -77,9 +78,21 @@ export class MemberResolver {
         return await this.memberService.getAgents(memberId, input);
     }
 
+    @UseGuards(AuthGuard)
+    @Mutation(() => Member)
+    public async likeTargetMember(
+        @Args("memberId") input:string, 
+        @AuthMember("_id") memberId: mongoose.ObjectId): Promise<Member> {
+    console.log("Mutation, likeTargetMember");
+    const likeRefId = shapeIntoMongoObjectId(input)
+    return await this.memberService.likeTargetMember(memberId, likeRefId);
+    }
+
+
+
+
+
     /* ADMIN */
-
-
     @Roles(MemberType.ADMIN)
     @UseGuards(RolesGuard)
     @Query (() => Members) 
