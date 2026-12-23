@@ -1,6 +1,7 @@
 import { Field, Int, ObjectType } from "@nestjs/graphql";
 import type { ObjectId } from "mongoose";
 import { MemberAuthType, MemberStatus, MemberType } from "../../enums/member.enum";
+import { MeLiked } from "../like/like";
 
 // DTO
 @ObjectType()
@@ -81,6 +82,10 @@ export class Member {
 
     @Field(() => String, {nullable: true})
     accessToken?: string;
+
+    /* From Aggregation */
+    @Field(() => [MeLiked], {nullable: true})
+    meLiked?: MeLiked[];
 }
 
 @ObjectType() 
@@ -97,5 +102,3 @@ export class Members {
     @Field(() => [TotalCounter], {nullable: true})
     metaCounter?: TotalCounter[];
 }
-
-//  116 dars 30 minut qoldi need to complete
