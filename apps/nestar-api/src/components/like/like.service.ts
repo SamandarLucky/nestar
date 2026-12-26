@@ -75,4 +75,6 @@ export class LikeService {
         result.list = data[0].list.map((ele) => ele.favoriteProperty); 
         return result;
      }
+
+    
 }
