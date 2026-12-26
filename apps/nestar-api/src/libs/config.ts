@@ -91,8 +91,6 @@ export const lookupAuthMemberFollowed = (input: LookupAuthMemberFollowed) => {
 	}
 } 
 
-
-
 export const lookupMember = {
 	$lookup: {
 		from: 'members',
@@ -119,3 +117,12 @@ export const lookupFollowerData = {
 		as: "followerData"
 	},
 };
+
+export const lookupFavorite = {
+	$lookup: {
+		from: 'members',
+		localField: 'favoriteProperty.memberId',
+		foreignField: '_id',
+		as: "favoriteProperty.memberData"
+	},
+}
