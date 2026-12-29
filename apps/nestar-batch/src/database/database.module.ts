@@ -14,6 +14,7 @@ import { Connection } from 'mongoose';
     exports: [MongooseModule]
 })
 export class DatabaseModule {
+    static ScheduleModule: any;
     constructor(@InjectConnection() private readonly connection: Connection) {
         if(connection.readyState === 1) {
             console.log(`MongoDB is connected to ${process.env.NODE_ENV === "production" 
