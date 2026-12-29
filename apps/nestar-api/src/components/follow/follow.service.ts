@@ -87,8 +87,8 @@ export class FollowService {
                     list: [
                         { $skip: (page - 1) * limit },
                         { $limit: limit },
-                        lookupAuthMemberLiked(memberId, "$followingId"),
-                        lookupAuthMemberFollowed({
+                        lookupAuthMemberLiked(memberId, "$followingId"), //meLiked
+                        lookupAuthMemberFollowed({ //meFollowed
                             followerId: memberId, 
                             followingId: "$followingId"}),
                         lookupFollowingData,
@@ -99,7 +99,6 @@ export class FollowService {
             },
         ])
         .exec();
-
     if (!result.length) throw new InternalServerErrorException(Message.NO_DATA_FOUND);
 
     return result[0];
